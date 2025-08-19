@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("kotlin-kapt")
-    kotlin("plugin.serialization") version "2.0.10"
+    kotlin("plugin.serialization")
 }
 
 android {
@@ -78,7 +78,6 @@ dependencies {
 
     implementation(libs.androidx.datastore.preferences)
 
-    implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
 
 //    ktor
@@ -87,8 +86,7 @@ dependencies {
 
 //    json parsing
     implementation(libs.ktor.client.content.negociation)
-    implementation(libs.ktor.serialization.kotlinx.json)
-    implementation(libs.jetbranins.kotlinx.serialization.json)
+    implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.ktor.client.logging)
 }
