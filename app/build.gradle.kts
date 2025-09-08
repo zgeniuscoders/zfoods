@@ -83,6 +83,8 @@ dependencies {
 //    ktor
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.android)
+    implementation(libs.ktor.serialization.kotlinx.json)
+    implementation(libs.ktor.client.auth)
 
 //    json parsing
     implementation(libs.ktor.client.content.negociation)
