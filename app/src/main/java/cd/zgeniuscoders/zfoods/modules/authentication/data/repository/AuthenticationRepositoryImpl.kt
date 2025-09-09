@@ -1,12 +1,10 @@
 package cd.zgeniuscoders.zfoods.modules.authentication.data.repository
 
-import cd.zgeniuscoders.zfoods.core.enums.NetworkError
-import cd.zgeniuscoders.zfoods.core.enums.NetworkErrorWithData
+import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkError
+import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkErrorWithData
 import cd.zgeniuscoders.zfoods.core.utils.NetworkResult
-import cd.zgeniuscoders.zfoods.modules.authentication.data.mappers.getErrors
 import cd.zgeniuscoders.zfoods.modules.authentication.data.mappers.getToken
 import cd.zgeniuscoders.zfoods.modules.authentication.data.network.LoginDto
-import cd.zgeniuscoders.zfoods.modules.authentication.data.network.LoginDtoError
 import cd.zgeniuscoders.zfoods.modules.authentication.data.remote.AuthenticationApi
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.ForgotPassword
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.Login

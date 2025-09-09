@@ -1,6 +1,6 @@
 package cd.zgeniuscoders.zfoods.modules.authentication.data.remote
 
-import cd.zgeniuscoders.zfoods.core.enums.NetworkError
+import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkError
 import cd.zgeniuscoders.zfoods.core.utils.NetworkResult
 import cd.zgeniuscoders.zfoods.core.utils.UrlUtils
 import cd.zgeniuscoders.zfoods.modules.authentication.data.network.ForgotPasswordDto

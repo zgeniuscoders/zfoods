@@ -1,7 +1,7 @@
 package cd.zgeniuscoders.zfoods.modules.authentication.domains.repository
 
-import cd.zgeniuscoders.zfoods.core.enums.NetworkError
-import cd.zgeniuscoders.zfoods.core.enums.NetworkErrorWithData
+import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkError
+import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkErrorWithData
 import cd.zgeniuscoders.zfoods.core.utils.NetworkResult
 import cd.zgeniuscoders.zfoods.modules.authentication.data.network.LoginDto
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.ForgotPassword

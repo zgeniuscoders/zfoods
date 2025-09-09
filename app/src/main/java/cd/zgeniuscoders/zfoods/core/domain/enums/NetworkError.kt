@@ -1,4 +1,4 @@
-package cd.zgeniuscoders.zfoods.core.enums
+package cd.zgeniuscoders.zfoods.core.domain.enums
 
 import cd.zgeniuscoders.zfoods.core.utils.Error
 

@@ -1,6 +1,6 @@
 package cd.zgeniuscoders.zfoods.modules.authentication.data.network
 
-import cd.zgeniuscoders.zfoods.core.enums.NetworkError
+import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkError
 import kotlinx.serialization.Serializable
 
 @Serializable
