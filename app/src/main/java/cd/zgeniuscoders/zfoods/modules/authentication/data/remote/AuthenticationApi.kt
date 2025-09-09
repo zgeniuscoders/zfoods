@@ -15,6 +15,8 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import io.ktor.util.network.UnresolvedAddressException
 import kotlinx.serialization.SerializationException
 
@@ -22,24 +24,27 @@ class AuthenticationApi(val client: HttpClient) {
 
     suspend fun login(data: Login): NetworkResult<LoginDto, NetworkError> {
         return try {
+
             val res = client.post(UrlUtils.url("login")) {
                 setBody(data)
+                contentType(ContentType.Application.Json)
             }
 
             when (res.status.value) {
-                in 200..299 -> {
-                    return NetworkResult.Success(
-                        data = res.body<LoginDto>()
-                    )
+                in 200..299 -> NetworkResult.Success(res.body<LoginDto>())
+                422 -> {
+                    val error = res.body<LoginDto>()
+                    NetworkResult.Error(NetworkError.UNPROCESSING, error)
                 }
-
                 in 500..599 -> NetworkResult.Error(NetworkError.INTERNAL_SERVER_ERROR)
                 else -> NetworkResult.Error(NetworkError.NO_INTERNET)
             }
 
         } catch (e: UnresolvedAddressException) {
-            return NetworkResult.Error(NetworkError.NO_INTERNET)
+            return NetworkResult.Error(NetworkError.UNRESOLVED_ADDRESS)
         } catch (e: SerializationException) {
+            return NetworkResult.Error(NetworkError.SERIALIZATION_ERROR)
+        } catch (e: Exception) {
             return NetworkResult.Error(NetworkError.NO_INTERNET)
         }
     }
