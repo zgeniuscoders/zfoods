@@ -1,4 +1,4 @@
-package cd.zgeniuscoders.zfoods.core.models
+package cd.zgeniuscoders.zfoods.core.domain.models
 
 data class User(
     var id: Int,
