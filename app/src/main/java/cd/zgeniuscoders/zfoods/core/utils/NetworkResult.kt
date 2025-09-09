@@ -3,7 +3,7 @@ package cd.zgeniuscoders.zfoods.core.utils
 
 sealed interface NetworkResult<out D, out E> {
     data class Success<out D>(val data: D) : NetworkResult<D, Nothing>
-    data class Error<out E>(val error: E) : NetworkResult<Nothing, E>
+    data class Error<out E, out D>(val error: E, val data: D? = null) : NetworkResult<D, E>
 }
 
 inline fun <T, E : Error, R> NetworkResult<T, E>.map(map: (T) -> R): NetworkResult<R, E> {
