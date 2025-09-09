@@ -1,7 +1,9 @@
 package cd.zgeniuscoders.zfoods.modules.authentication.domains.repository
 
 import cd.zgeniuscoders.zfoods.core.enums.NetworkError
+import cd.zgeniuscoders.zfoods.core.enums.NetworkErrorWithData
 import cd.zgeniuscoders.zfoods.core.utils.NetworkResult
+import cd.zgeniuscoders.zfoods.modules.authentication.data.network.LoginDto
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.ForgotPassword
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.Login
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.Register
@@ -10,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface AuthenticationRepository {
 
-    suspend fun login(data: Login): Flow<NetworkResult<String, NetworkError>>
+    suspend fun login(data: Login): Flow<NetworkResult<String, NetworkErrorWithData<LoginDto>>>
 
     suspend fun register(data: Register): Flow<NetworkResult<String, NetworkError>>
 
