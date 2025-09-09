@@ -1,4 +1,4 @@
-package cd.zgeniuscoders.zfoods.core.components
+package cd.zgeniuscoders.zfoods.core.presentation.components
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
