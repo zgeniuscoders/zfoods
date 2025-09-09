@@ -1,9 +1,11 @@
 package cd.zgeniuscoders.zfoods.core.utils
 
-const val BASE_URI = "http://127.0.0.1"
+import cd.zgeniuscoders.zfoods.BuildConfig
+
+const val BASE_URI = BuildConfig.BASE_URL
 
 object UrlUtils {
     fun url(path: String): String {
-        return "$BASE_URI/api/$path"
+        return BASE_URI + "api/$path"
     }
 }
