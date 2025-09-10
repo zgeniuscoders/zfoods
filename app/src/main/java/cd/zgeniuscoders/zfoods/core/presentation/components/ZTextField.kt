@@ -55,8 +55,8 @@ fun ZTextField(
             keyboardType = keyboardType
         )
     )
-    ZSizeBox()
     if (isError && errorMessage != null) {
+        ZSizeBox()
         Text(errorMessage, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Light)
     }
 }
