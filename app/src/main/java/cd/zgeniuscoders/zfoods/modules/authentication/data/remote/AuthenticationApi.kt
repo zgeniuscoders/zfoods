@@ -1,5 +1,6 @@
 package cd.zgeniuscoders.zfoods.modules.authentication.data.remote
 
+import android.util.Log
 import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkError
 import cd.zgeniuscoders.zfoods.core.utils.NetworkResult
 import cd.zgeniuscoders.zfoods.core.utils.UrlUtils
@@ -36,6 +37,7 @@ class AuthenticationApi(val client: HttpClient) {
                     val error = res.body<LoginDto>()
                     NetworkResult.Error(NetworkError.UNPROCESSING, error)
                 }
+
                 in 500..599 -> NetworkResult.Error(NetworkError.INTERNAL_SERVER_ERROR)
                 else -> NetworkResult.Error(NetworkError.NO_INTERNET)
             }
@@ -49,27 +51,30 @@ class AuthenticationApi(val client: HttpClient) {
         }
     }
 
-    suspend fun register(data: Register): RegisterDto {
+    suspend fun register(data: Register): NetworkResult<RegisterDto, NetworkError> {
         return try {
             val res = client.post(UrlUtils.url("register")) {
                 setBody(data)
+                contentType(ContentType.Application.Json)
             }
 
             when (res.status.value) {
-                in 200..299 -> {
-                    return res.body<RegisterDto>()
+                in 200..299 -> NetworkResult.Success(res.body<RegisterDto>())
+                422 -> {
+                    val error = res.body<RegisterDto>()
+                    NetworkResult.Error(NetworkError.UNPROCESSING, error)
                 }
 
-                422 -> RegisterDto(error = NetworkError.UNPROCESSING)
-                403 -> RegisterDto(error = NetworkError.FORBIDDEN)
-                in 500..599 -> RegisterDto(error = NetworkError.INTERNAL_SERVER_ERROR)
-                else -> RegisterDto(error = NetworkError.NO_INTERNET)
+                in 500..599 -> NetworkResult.Error(NetworkError.INTERNAL_SERVER_ERROR)
+                else -> NetworkResult.Error(NetworkError.NO_INTERNET)
             }
 
         } catch (e: UnresolvedAddressException) {
-            return RegisterDto(error = NetworkError.NO_INTERNET)
+            return NetworkResult.Error(NetworkError.UNRESOLVED_ADDRESS)
         } catch (e: SerializationException) {
-            return RegisterDto(error = NetworkError.UNPROCESSING)
+            return NetworkResult.Error(NetworkError.SERIALIZATION_ERROR)
+        } catch (e: Exception) {
+            return NetworkResult.Error(NetworkError.NO_INTERNET)
         }
     }
 
