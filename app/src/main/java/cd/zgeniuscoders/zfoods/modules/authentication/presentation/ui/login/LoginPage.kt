@@ -1,5 +1,6 @@
 package cd.zgeniuscoders.zfoods.modules.authentication.presentation.ui.login
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -77,7 +78,7 @@ fun LoginBody(
                 .padding(innerP)
                 .padding(horizontal = 10.dp)
         ) {
-            ZSizeBox(height = 90.dp)
+            ZSizeBox(height = 40.dp)
             Text("Connexion", fontSize = 34.sp, fontWeight = FontWeight.Bold)
             ZSizeBox()
             ZTextField(
@@ -150,6 +151,11 @@ fun LoginBody(
                 )
                 Text(
                     "Inscrivez-vous",
+                    modifier = Modifier.clickable(
+                        onClick = {
+                            navController.navigate(Screen.Register)
+                        }
+                    ),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
