@@ -5,6 +5,7 @@ import cd.zgeniuscoders.zfoods.core.domain.enums.NetworkErrorWithData
 import cd.zgeniuscoders.zfoods.core.utils.NetworkResult
 import cd.zgeniuscoders.zfoods.modules.authentication.data.mappers.getToken
 import cd.zgeniuscoders.zfoods.modules.authentication.data.network.LoginDto
+import cd.zgeniuscoders.zfoods.modules.authentication.data.network.RegisterDto
 import cd.zgeniuscoders.zfoods.modules.authentication.data.remote.AuthenticationApi
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.ForgotPassword
 import cd.zgeniuscoders.zfoods.modules.authentication.domains.models.Login
@@ -38,9 +39,23 @@ class AuthenticationRepositoryImpl(
             awaitClose()
         }
 
-    override suspend fun register(data: Register): Flow<NetworkResult<String, NetworkError>> =
+    override suspend fun register(data: Register): Flow<NetworkResult<String, NetworkErrorWithData<RegisterDto>>> =
         callbackFlow {
             val res = client.register(data)
+            when (res) {
+                is NetworkResult.Error -> trySend(
+                    NetworkResult.Error(
+                        NetworkErrorWithData(
+                            data = res.data,
+                            error = res.error
+                        )
+                    )
+                )
+
+                is NetworkResult.Success -> trySend(
+                    NetworkResult.Success(res.data.getToken())
+                )
+            }
             awaitClose()
         }
 
