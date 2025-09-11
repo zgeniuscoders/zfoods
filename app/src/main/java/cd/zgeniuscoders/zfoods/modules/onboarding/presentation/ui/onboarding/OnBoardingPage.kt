@@ -48,7 +48,7 @@ fun OnBoardingPage(navController: NavController) {
 
     LaunchedEffect(state.isStepperCompleted) {
         if (state.isStepperCompleted) {
-            navController.navigate(Screen.MainScreen) {
+            navController.navigate(Screen.AuthScreen) {
                 popUpTo(Screen.OnBoardingScreen) { inclusive = true }
             }
         }
