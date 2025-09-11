@@ -20,7 +20,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
@@ -29,12 +28,8 @@ import cd.zgeniuscoders.zfoods.core.domain.services.StorageService
 import cd.zgeniuscoders.zfoods.core.navigation.Screen
 import cd.zgeniuscoders.zfoods.modules.authentication.presentation.ui.login.LoginPage
 import cd.zgeniuscoders.zfoods.modules.authentication.presentation.ui.register.RegisterPage
+import cd.zgeniuscoders.zfoods.modules.onboarding.presentation.ui.onboarding.OnBoardingPage
 import cd.zgeniuscoders.zfoods.ui.theme.ZfoodsTheme
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.koin.compose.koinInject
 
 class MainActivity : ComponentActivity() {
@@ -51,7 +46,8 @@ class MainActivity : ComponentActivity() {
             val snackbarHostState = remember { SnackbarHostState() }
 
             var keepConditionScreen by remember { mutableStateOf(true) }
-            var isAuthenticated by remember { mutableStateOf(true) }
+            var isAuthenticated: Boolean? by remember { mutableStateOf(null) }
+            var showOnboarding: Boolean? by remember { mutableStateOf(null) }
 
             splashScreen.setKeepOnScreenCondition {
                 keepConditionScreen
@@ -61,45 +57,59 @@ class MainActivity : ComponentActivity() {
                 storageService.getBoolean("authenticated")
                     .collect {
                         isAuthenticated = it
+                    }
+            }
+
+            LaunchedEffect(Unit) {
+                storageService.getBoolean("onboarding_completed")
+                    .collect {
+                        showOnboarding = it
                         keepConditionScreen = false
                     }
             }
 
-            val startDestinationScreen: Screen = if (isAuthenticated) {
-                Screen.MainScreen
-            } else {
-                Screen.AuthScreen
-            }
-
-            ZfoodsTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    NavHost(
-                        navController = navController,
-                        startDestination = startDestinationScreen,
-                        modifier = Modifier.padding(innerPadding)
-                    ) {
-                        navigation<Screen.MainScreen>(startDestination = Screen.Home) {
-                            composable<Screen.Home> {
-                                Text("hello world")
+            if (isAuthenticated != null || showOnboarding != null) {
+                val startDestinationScreen = when {
+                    showOnboarding == false -> Screen.OnBoardingScreen
+                    isAuthenticated == true -> Screen.MainScreen
+                    else -> Screen.AuthScreen
+                }
+                ZfoodsTheme {
+                    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                        NavHost(
+                            navController = navController,
+                            startDestination = startDestinationScreen,
+                            modifier = Modifier.padding(innerPadding)
+                        ) {
+                            navigation<Screen.MainScreen>(startDestination = Screen.Home) {
+                                composable<Screen.Home> {
+                                    Text("hello world")
+                                }
                             }
-                        }
-                        navigation<Screen.AuthScreen>(startDestination = Screen.Login) {
-                            composable<Screen.Login> {
-                                LoginPage(
-                                    navController = navController,
-                                    snackbarHostState = snackbarHostState,
-                                )
+                            navigation<Screen.OnBoardingScreen>(startDestination = Screen.OnBoarding) {
+                                composable<Screen.OnBoarding> {
+                                    OnBoardingPage(navController = navController)
+                                }
                             }
-                            composable<Screen.Register> {
-                                RegisterPage(
-                                    navController = navController,
-                                    snackbarHostState = snackbarHostState,
-                                )
+                            navigation<Screen.AuthScreen>(startDestination = Screen.Login) {
+                                composable<Screen.Login> {
+                                    LoginPage(
+                                        navController = navController,
+                                        snackbarHostState = snackbarHostState,
+                                    )
+                                }
+                                composable<Screen.Register> {
+                                    RegisterPage(
+                                        navController = navController,
+                                        snackbarHostState = snackbarHostState,
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
+
 
         }
     }
