@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -99,7 +100,7 @@ fun HomeBody(
                 SearchSection(state.search, onEvent)
             }
             item(span = { GridItemSpan(2) }) {
-                CategoriesSection(categoriesList)
+                CategoriesSection(state.categories)
             }
             item(span = { GridItemSpan(2) }) {
                 DrinkSection(productList)
@@ -124,21 +125,28 @@ fun CategoriesSection(categories: List<CategoryUi>) {
     Column {
         ZSizeBox()
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(20.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             items(categories) { category ->
                 Column(
+                    modifier = Modifier.width(60.dp),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.humbergurr),
-                        contentDescription = category.name,
-                        modifier = Modifier
-                            .size(40.dp),
-                    )
+                    Card {
+                        AsyncImage(
+                            model = category.photo,
+                            contentDescription = category.name,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(40.dp),
+                        )
+                    }
+                    ZSizeBox()
                     Text(
                         category.name,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
                     )
