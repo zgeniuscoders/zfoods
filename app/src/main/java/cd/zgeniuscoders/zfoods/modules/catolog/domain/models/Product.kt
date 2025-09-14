@@ -1,5 +1,8 @@
 package cd.zgeniuscoders.zfoods.modules.catolog.domain.models
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Product(
     val id: Int,
     val name: String,
