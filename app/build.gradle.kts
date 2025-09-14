@@ -22,7 +22,7 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://10.157.19.20:3333/v1/\"")
+            buildConfigField("String", "BASE_URL", "\"http://10.157.19.20:3333/\"")
         }
         release {
             isMinifyEnabled = false
@@ -30,7 +30,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BASE_URL", "\"http://10.157.19.20:3333/v1/\"")
+            buildConfigField("String", "BASE_URL", "\"http://10.157.19.20:3333/\"")
         }
     }
     compileOptions {
